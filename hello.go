@@ -1,7 +1,10 @@
 package main
 
-import "fmt"
+import (
+	morestrings "Golang/hello/morestings"
+	"fmt"
+)
 
 func main() {
-	fmt.Println("Hello, Negoday Golangist!")
+	fmt.Println(morestrings.ReverseRunes("Hello, Negoday Golangist!"))
 }
