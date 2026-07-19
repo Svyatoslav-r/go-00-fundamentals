@@ -22,6 +22,7 @@ func main() {
 	fmt.Println("Random number: ", rand.Intn(20))
 	fmt.Println("Example 2 + 2 =", add(2, 2))
 	fmt.Println(swap("world", "hello"))
+	fmt.Println(split(70))
 }
 
 func add(x int, y int) int {
@@ -30,4 +31,10 @@ func add(x int, y int) int {
 
 func swap(x, y string) (string, string) {
 	return y, x
+}
+
+func split(sum int) (x, y int) {
+	x = sum * 4 / 9
+	y = sum - x
+	return
 }
