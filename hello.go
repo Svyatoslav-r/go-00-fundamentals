@@ -2,10 +2,10 @@ package main
 
 import (
 	morestrings "Golang/hello/morestings"
+	"crypto/md5"
 	"fmt"
 	"io"
-
-	"crypto/md5"
+	"math/rand"
 
 	"github.com/google/go-cmp/cmp"
 )
@@ -16,5 +16,6 @@ func main() {
 
 	h := md5.New();
 	io.WriteString(h, "12345")
-	fmt.Printf("%x", h.Sum(nil))
+	fmt.Printf("%x \n", h.Sum(nil))
+	fmt.Println("Random number: ", rand.Intn(20))
 }
