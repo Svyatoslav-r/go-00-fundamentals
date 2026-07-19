@@ -5,6 +5,7 @@ import (
 	"crypto/md5"
 	"fmt"
 	"io"
+	"math"
 	"math/rand"
 
 	"github.com/google/go-cmp/cmp"
@@ -17,5 +18,6 @@ func main() {
 	h := md5.New();
 	io.WriteString(h, "12345")
 	fmt.Printf("%x \n", h.Sum(nil))
+	fmt.Println(math.Pi)
 	fmt.Println("Random number: ", rand.Intn(20))
 }
