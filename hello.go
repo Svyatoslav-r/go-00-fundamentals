@@ -13,16 +13,21 @@ import (
 
 func main() {
 	fmt.Println(morestrings.ReverseRunes("Hello, Negoday Golangist!"))
-	fmt.Println(cmp.Diff("Yee","Yee!"))
+	fmt.Println(cmp.Diff("Yee", "Yee!"))
 
-	h := md5.New();
+	h := md5.New()
 	io.WriteString(h, "12345")
 	fmt.Printf("%x \n", h.Sum(nil))
 	fmt.Println(math.Pi)
 	fmt.Println("Random number: ", rand.Intn(20))
-	fmt.Println("Example 2 + 2 =", add(2,2))
+	fmt.Println("Example 2 + 2 =", add(2, 2))
+	fmt.Println(swap("world", "hello"))
 }
 
-func add(x int, y int) int{
-	return x + y;
+func add(x int, y int) int {
+	return x + y
+}
+
+func swap(x, y string) (string, string) {
+	return y, x
 }
