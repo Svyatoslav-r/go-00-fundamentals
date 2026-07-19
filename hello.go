@@ -20,4 +20,9 @@ func main() {
 	fmt.Printf("%x \n", h.Sum(nil))
 	fmt.Println(math.Pi)
 	fmt.Println("Random number: ", rand.Intn(20))
+	fmt.Println("Example 2 + 2 =", add(2,2))
+}
+
+func add(x int, y int) int{
+	return x + y;
 }
