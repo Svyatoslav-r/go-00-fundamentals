@@ -7,11 +7,15 @@ import (
 	"io"
 	"math"
 	"math/rand"
+	"time"
 
 	"github.com/google/go-cmp/cmp"
 )
 
+var initSecond int
+
 func main() {
+	initSecond = time.Now().Second()
 	fmt.Println(morestrings.ReverseRunes("Hello, Negoday Golangist!"))
 	fmt.Println(cmp.Diff("Yee", "Yee!"))
 
@@ -23,6 +27,7 @@ func main() {
 	fmt.Println("Example 2 + 2 =", add(2, 2))
 	fmt.Println(swap("world", "hello"))
 	fmt.Println(split(70))
+	fmt.Println("Second start:", initSecond)
 }
 
 func add(x int, y int) int {
