@@ -31,6 +31,7 @@ func main() {
 	fmt.Println(swap("world", "hello"))
 	fmt.Println(split(70))
 	fmt.Println("Second start:", initSecond)
+	printMore("ho-ho-ho", 5)
 }
 
 func add(x int, y int) int {
@@ -45,4 +46,10 @@ func split(sum int) (x, y int) {
 	x = sum * 4 / 9
 	y = sum - x
 	return
+}
+
+func printMore(text string, printCount int) {
+	for i := 0; printCount > i; i++ {
+		println(text)
+	}
 }
