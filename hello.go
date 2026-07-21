@@ -15,7 +15,14 @@ import (
 var initSecond int
 
 func main() {
-	welcomeText := "Good luck!"
+	var welcomeText string
+
+	if initSecond < 30 {
+		welcomeText = "Hello, first half"
+	} else if initSecond >= 30 {
+		welcomeText = "Hello, second half"
+	}
+
 	fmt.Println(welcomeText)
 
 	initSecond = time.Now().Second()
