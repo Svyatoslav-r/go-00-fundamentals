@@ -15,6 +15,9 @@ import (
 var initSecond int
 
 func main() {
+	welcomeText := "Good luck!"
+	fmt.Println(welcomeText)
+
 	initSecond = time.Now().Second()
 	fmt.Println(morestrings.ReverseRunes("Hello, Negoday Golangist!"))
 	fmt.Println(cmp.Diff("Yee", "Yee!"))
