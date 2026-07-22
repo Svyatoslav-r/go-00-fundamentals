@@ -23,6 +23,8 @@ func main() {
 		welcomeText = "Hello, second half"
 	}
 
+	sqrt(4)
+
 	fmt.Println(welcomeText)
 
 	initSecond = time.Now().Second()
@@ -59,4 +61,14 @@ func printMore(text string, printCount int) {
 	for i := 0; printCount > i; i++ {
 		println(text)
 	}
+}
+
+func sqrt(x float64) (z float64) {
+	z = 1
+
+	for i := 1; z*z != x && i < 10; i++ {
+		z -= (z*z - x) / (2 * z)
+		fmt.Println(z)
+	}
+	return z
 }
