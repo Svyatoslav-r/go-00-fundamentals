@@ -7,6 +7,7 @@ import (
 	"io"
 	"math"
 	"math/rand"
+	"runtime"
 	"time"
 
 	"github.com/google/go-cmp/cmp"
@@ -22,7 +23,7 @@ func main() {
 	} else if initSecond >= 30 {
 		welcomeText = "Hello, second half"
 	}
-
+	showOs()
 	sqrt(4)
 
 	fmt.Println(welcomeText)
@@ -71,4 +72,16 @@ func sqrt(x float64) (z float64) {
 		fmt.Println(z)
 	}
 	return z
+}
+func showOs() {
+	switch os := runtime.GOOS; os {
+	case "darwin":
+		fmt.Println("macOS.")
+	case "linux":
+		fmt.Println("Linux.")
+	default:
+		// freebsd, openbsd,
+		// plan9, windows...
+		fmt.Printf("%s.\n", os)
+	}
 }
