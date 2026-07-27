@@ -2,15 +2,15 @@ package main
 
 import (
 	"fmt"
-	"time"
 )
 
-func main() {
-	i := 1
-	pointerAction(&i)
-	fmt.Println(i)
+type Burda struct {
+	x int
+	y int
+	s string
 }
 
-func pointerAction(a *int) {
-	*a = *a + time.Now().Minute()
+func main() {
+	i := Burda{1, 2, "Hello"}
+	fmt.Println(i)
 }
