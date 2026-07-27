@@ -1,47 +1,47 @@
 package main
 
 import (
-	morestrings "Golang/hello/morestings"
-	"crypto/md5"
 	"fmt"
-	"io"
-	"math"
-	"math/rand"
 	"runtime"
-	"time"
-
-	"github.com/google/go-cmp/cmp"
 )
 
 var initSecond int
 
 func main() {
-	var welcomeText string
+	// var welcomeText string
 
-	if initSecond < 30 {
-		welcomeText = "Hello, first half"
-	} else if initSecond >= 30 {
-		welcomeText = "Hello, second half"
-	}
-	showOs()
-	sqrt(4)
+	// if initSecond < 30 {
+	// 	welcomeText = "Hello, first half"
+	// } else if initSecond >= 30 {
+	// 	welcomeText = "Hello, second half"
+	// }
 
-	fmt.Println(welcomeText)
+	i := 22
+	p := &i
+	fmt.Println(p)
+	fmt.Println(i)
 
-	initSecond = time.Now().Second()
-	fmt.Println(morestrings.ReverseRunes("Hello, Negoday Golangist!"))
-	fmt.Println(cmp.Diff("Yee", "Yee!"))
+	*p = 23
+	fmt.Println(i)
+	// showOs()
+	// sqrt(4)
 
-	h := md5.New()
-	io.WriteString(h, "12345")
-	fmt.Printf("%x \n", h.Sum(nil))
-	fmt.Println(math.Pi)
-	fmt.Println("Random number: ", rand.Intn(20))
-	fmt.Println("Example 2 + 2 =", add(2, 2))
-	fmt.Println(swap("world", "hello"))
-	fmt.Println(split(70))
-	fmt.Println("Second start:", initSecond)
-	printMore("ho-ho-ho", 5)
+	//fmt.Println(welcomeText)
+
+	// initSecond = time.Now().Second()
+	// fmt.Println(morestrings.ReverseRunes("Hello, Negoday Golangist!"))
+	// fmt.Println(cmp.Diff("Yee", "Yee!"))
+
+	// h := md5.New()
+	// io.WriteString(h, "12345")
+	// fmt.Printf("%x \n", h.Sum(nil))
+	// fmt.Println(math.Pi)
+	// fmt.Println("Random number: ", rand.Intn(20))
+	// fmt.Println("Example 2 + 2 =", add(2, 2))
+	// fmt.Println(swap("world", "hello"))
+	// fmt.Println(split(70))
+	// fmt.Println("Second start:", initSecond)
+	// printMore("ho-ho-ho", 5)
 }
 
 func add(x int, y int) int {
