@@ -1,11 +1,24 @@
 package main
 
-import "fmt"
+import (
+	"math/rand"
+
+	"golang.org/x/tour/pic"
+)
 
 func main() {
-	userIdList := []int{1, 2, 3, 12}
+	pic.Show(Pic)
+}
 
-	for i, v := range userIdList {
-		fmt.Printf("index: %d, value: %d\n", i, v)
+func Pic(dx, dy int) [][]uint8 {
+	picture := make([][]uint8, dy)
+	for i := 0; i < dy; i++ {
+		row := make([]uint8, dx)
+		for j := 0; j < dx; j++ {
+			row[j] = uint8(rand.Intn(255))
+		}
+		picture[i] = row
 	}
+
+	return picture
 }
