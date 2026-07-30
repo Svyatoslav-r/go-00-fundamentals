@@ -3,10 +3,9 @@ package main
 import "fmt"
 
 func main() {
-	userIdList := make([]int, 3, 5)
-	userIdList = userIdList[0:4] // добавляем 4ый 0
-	for i := 1; i < 5; i++ {
-		userIdList = append(userIdList, i)
+	userIdList := []int{1, 2, 3, 12}
+
+	for i, v := range userIdList {
+		fmt.Printf("index: %d, value: %d\n", i, v)
 	}
-	fmt.Println(userIdList)
 }
