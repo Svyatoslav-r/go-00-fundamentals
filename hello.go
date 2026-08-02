@@ -1,28 +1,32 @@
 package main
 
 import (
-	"fmt"
-	"time"
+	"strings"
+
+	"golang.org/x/tour/wc"
 )
 
-type userProfile struct {
-	Name, LastName string
-	Birtday        time.Time
-	Email          string
+func WordCount(s string) map[string]int {
+	wordList := strings.Fields(s)
+	wordCountList := make(map[string]int)
+	for _, v := range wordList {
+		if _, ok := wordCountList[v]; ok {
+			wordCountList[v]++
+		} else {
+			wordCountList[v] = 1
+		}
+	}
+	return wordCountList
+}
+func ShortWordCount(s string) map[string]int {
+
+	wordCountList := make(map[string]int)
+	for _, v := range strings.Fields(s) {
+		wordCountList[v]++
+	}
+	return wordCountList
 }
 
 func main() {
-	userList := make(map[int]userProfile)
-	birthday, err := time.Parse("2006-01-02", "1994-10-28")
-	if err != nil {
-		fmt.Println("Ошибка парсинга даты:", err)
-		return
-	}
-	userList[1] = userProfile{
-		"Петя",
-		"Пупкин",
-		birthday,
-		"pup@petya.ru",
-	}
-	fmt.Println(userList)
+	wc.Test(ShortWordCount)
 }
