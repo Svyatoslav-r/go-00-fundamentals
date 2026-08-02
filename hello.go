@@ -1,10 +1,28 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"time"
+)
+
+type userProfile struct {
+	Name, LastName string
+	Birtday        time.Time
+	Email          string
+}
 
 func main() {
-	phoneList := make(map[string]string)
-	phoneList["Petr"] = "7788"
-	phoneList["Darya"] = "7789"
-	fmt.Println(phoneList)
+	userList := make(map[int]userProfile)
+	birthday, err := time.Parse("2006-01-02", "1994-10-28")
+	if err != nil {
+		fmt.Println("Ошибка парсинга даты:", err)
+		return
+	}
+	userList[1] = userProfile{
+		"Петя",
+		"Пупкин",
+		birthday,
+		"pup@petya.ru",
+	}
+	fmt.Println(userList)
 }
