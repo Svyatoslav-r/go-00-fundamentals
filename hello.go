@@ -1,19 +1,60 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"math/rand"
+)
 
-func fibonacci() func() int {
-	a, b := 0, 1
-	return func() int {
-		result := a
-		a, b = b, b+a
-		return result
+const MapSizeX = 16
+const MapSizeY = 16
+
+type dotPosition struct {
+	x, y int
+}
+type dotList struct {
+	dots []dotPosition
+}
+
+func (firstDot *dotPosition) Randfill() {
+	firstDot.x = rand.Intn((MapSizeX - 1))
+	firstDot.y = rand.Intn((MapSizeY - 1))
+}
+
+func (dl *dotList) RandFill(dotCount int) {
+	for i := 0; i < dotCount; i++ {
+		dot := dotPosition{}
+		dot.Randfill()
+		dl.dots = append(dl.dots, dot)
+	}
+}
+
+func (dl dotList) IsHaveDot(x, y int) bool {
+	for _, v := range dl.dots {
+		if v.x == x && v.y == y {
+			return true
+		}
+	}
+	return false
+}
+
+func RenderMap(dl dotList) {
+	for y := 0; y < (MapSizeY - 1); y++ {
+
+		fmt.Print("|")
+		for x := 0; x < (MapSizeX - 1); x++ {
+			var cellValue = "="
+			if dl.IsHaveDot(x, y) {
+				cellValue = "*"
+			}
+			fmt.Print(cellValue)
+		}
+		fmt.Print("|")
+		fmt.Print("\n")
 	}
 }
 
 func main() {
-	f := fibonacci()
-	for i := 0; i < 10; i++ {
-		fmt.Println(f())
-	}
+	dl := dotList{}
+	dl.RandFill(12)
+	RenderMap(dl)
 }
